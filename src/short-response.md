@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -17,7 +18,7 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-Your response here...
+The core principles of encapsulation are that instead of separating data into different functions, the data is **bundled together into one object**. This allows for a **separation of concerns**, allows us to create a **consistent and predictable algorithm**, and allows us to **use the `this` keyword**. Most importantly though, encapsulation allows us to restrict access to data inside an object in a way that they can only be accessed through public methods, or in other words encapsulation allows for **data hiding**.
 
 ---
 
@@ -32,14 +33,14 @@ const multiplyNumsBy = (nums, multiplier) => {
   return nums.map((num) => num * multiplier);
 };
 
-const multiplesOfFive = multiplyNumsBy([1,2,3,4], 5); // [5, 10, 15, 20]
+const multiplesOfFive = multiplyNumsBy([1, 2, 3, 4], 5); // [5, 10, 15, 20]
 ```
 
 First, define what a **closure** is in your own words and then explain how this example includes a closure.
 
 ### Response 2
 
-Your response here...
+Closure is when an inner function uses data from an outer function. The above example includes a closure when the callback function inside `.map()` (which is the inner function) uses the `multiplier` parameter from `multiplyNumsBy()` (which is the outer function).
 
 ---
 
@@ -55,16 +56,16 @@ const makeAnimal = (name, species, sound) => {
     name: name,
     species: species,
     makeNoise: () => {
-      console.log(`${this.name} the ${this.species} says ${sound}`)
-    }
-  }
+      console.log(`${this.name} the ${this.species} says ${sound}`);
+    },
+  };
   return animal;
-}
+};
 
-const betty = makeAnimal('betty', 'cat', 'meow');
+const betty = makeAnimal("betty", "cat", "meow");
 betty.makeNoise(); // undefined the undefined says meow
 
-const bugs = makeAnimal('bugs', 'bunny', 'whatsup doc');
+const bugs = makeAnimal("bugs", "bunny", "whatsup doc");
 bugs.makeNoise(); // undefined the undefined says meow says whatsup doc
 ```
 
@@ -76,4 +77,23 @@ Finally, update the code snippet above to fix it.
 
 ### Response 3
 
-Your response here...
+The `this` keyword refers to the **object** that invokes the **method where the `this` keyword lives in**. However, when the `this` keyword is found in an arrow function, `this` will always inherit the value of its **parent scope**. In the example above, `makeNoise` is not working because it is being invoked as an **arrow function** instead of a **method**. `this.name` and `this.species` are inheriting the **parent scope** of `makeAnimal`, which in this case the parent scope would be the **global scope**. To fix this we would update the code to the following:
+
+```js
+const makeAnimal = (name, species, sound) => {
+  const animal = {
+    name: name,
+    species: species,
+    makeNoise() {
+      console.log(`${this.name} the ${this.species} says ${sound}`);
+    },
+  };
+  return animal;
+};
+
+const betty = makeAnimal("betty", "cat", "meow");
+betty.makeNoise(); // betty the cat says meow
+
+const bugs = makeAnimal("bugs", "bunny", "whatsup doc");
+bugs.makeNoise(); // bugs the bunny says whatsup doc
+```
